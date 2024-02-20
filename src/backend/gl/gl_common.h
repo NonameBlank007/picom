@@ -155,6 +155,8 @@ void gl_compose(backend_t *, image_handle image_data, coord_t image_dst, image_h
 
 void gl_root_change(backend_t *base, session_t *);
 
+void gl_root_change(backend_t *base, session_t *);
+
 void gl_resize(struct gl_data *, int width, int height);
 
 bool gl_init(struct gl_data *gd, session_t *);
