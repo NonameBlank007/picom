@@ -491,9 +491,6 @@ bool win_check_flags_all(struct managed_win *w, uint64_t flags);
 /// Mark properties as stale for a window
 void win_set_properties_stale(struct managed_win *w, const xcb_atom_t *prop, int nprops);
 
-/// Determine if a window should animate
-bool attr_pure win_should_animate(session_t *ps, const struct managed_win *w);
-
 xcb_window_t win_get_client_window(struct x_connection *c, struct atom *atoms,
                                    const struct managed_win *w);
 bool win_update_wintype(struct x_connection *c, struct atom *atoms, struct managed_win *w);
