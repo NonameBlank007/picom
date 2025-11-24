@@ -1139,7 +1139,7 @@ bool win_should_animate(session_t *ps, const struct managed_win *w) {
         log_debug("Animation disabled by window_type");
         return false;
     }
-    if (c2_match(ps, w, ps->o.animation_blacklist, NULL)) {
+    if (c2_match(ps->c2_state, w, ps->o.animation_blacklist, NULL)) {
         log_debug("Animation disabled by animation_exclude");
         return false;
     }
