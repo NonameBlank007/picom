@@ -964,7 +964,8 @@ void options_postprocess_c2_lists(struct c2_state *state, struct x_connection *c
 	      c2_list_postprocess(state, c->c, option->opacity_rules) &&
 	      c2_list_postprocess(state, c->c, option->rounded_corners_blacklist) &&
 	      c2_list_postprocess(state, c->c, option->corner_radius_rules) &&
-	      c2_list_postprocess(state, c->c, option->focus_blacklist))) {
+	      c2_list_postprocess(state, c->c, option->focus_blacklist) &&
+		  c2_list_postprocess(state, c->c, option->animation_blacklist))) {
 		log_error("Post-processing of conditionals failed, some of your rules "
 		          "might not work");
 	}
