@@ -1076,7 +1076,8 @@ paint_preprocess(session_t *ps, bool *fade_running, bool *animation_running) {
 
 			// Submit window size change
 			if (size_changed) {
-				win_on_win_size_change(ps, w);
+				win_on_win_size_change(w, ps->o.shadow_offset_x,
+			                       ps->o.shadow_offset_y, ps->o.shadow_radius);
 
 				pixman_region32_clear(&w->bounding_shape);
 				pixman_region32_fini(&w->bounding_shape);

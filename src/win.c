@@ -93,8 +93,6 @@ win_get_leader_property(struct x_connection *c, struct atom *atoms, xcb_window_t
 static xcb_window_t win_get_client_window(struct x_connection *c, struct atom *atoms,
                                           const struct managed_win *w);
 static void win_mark_client(session_t *ps, struct managed_win *w, xcb_window_t client);
-static void win_on_win_size_change(struct managed_win *w, int shadow_offset_x,
-                                   int shadow_offset_y, int shadow_radius);
 static void win_update_bounding_shape(struct x_connection *c, struct managed_win *w,
                                       bool shape_exists, bool detect_rounded_corners);
 
@@ -1587,7 +1585,7 @@ void win_on_factor_change(session_t *ps, struct managed_win *w) {
 /**
  * Update cache data in struct _win that depends on window size.
  */
-static void win_on_win_size_change(struct managed_win *w, int shadow_offset_x,
+void win_on_win_size_change(struct managed_win *w, int shadow_offset_x,
                                    int shadow_offset_y, int shadow_radius) {
 	log_trace("Window %#010x (%s) size changed, was %dx%d, now %dx%d", w->base.id,
 	          w->name, w->widthb, w->heightb, w->g.width + w->g.border_width * 2,
