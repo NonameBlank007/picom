@@ -185,9 +185,9 @@ static const struct picom_option picom_options[] = {
                                                                              "you want to attach a debugger to picom"},
     {"no-ewmh-fullscreen"          , no_argument      , 803, NULL          , "Do not use EWMH to detect fullscreen windows. Reverts to checking if a "
                                                                              "window is fullscreen based only on its size and coordinates."},
-    {"realtime"                    , no_argument      , 804, NULL          , "Enable realtime scheduling. This might reduce latency, but might also cause "
-                                                                             "other issues. Disable this if you see the compositor being killed."},
-    {"animations"                  ,no_argument       , 804, NULL          , "Enable/disable animations."},
+	{"realtime"                    , no_argument      , 804, NULL          , "Enable realtime scheduling. This might reduce latency, but might also cause "
+																			 "other issues. Disable this if you see the compositor being killed."},
+	{"animations"                  , no_argument      , 813, NULL          , "Enable/disable animations."},
     {"animation-stiffness-in-tag"  , required_argument, 805, NULL          , "Animation speed in current tag (float)."},
     {"animation-stiffness-tag-change", required_argument, 806, NULL        , "Animation speed when tag changes (change to a new desktop)."},
     {"animation-dampening"         , required_argument, 807, NULL          , "Animation dampening ratio (spring dampening as an example)."},
@@ -762,7 +762,7 @@ bool get_cfg(options_t *opt, int argc, char *const *argv, bool shadow_enable,
 		P_CASEBOOL(802, debug_mode);
 		P_CASEBOOL(803, no_ewmh_fullscreen);
 		P_CASEBOOL(804, use_realtime_scheduling);
-		P_CASEBOOL(804, animations);
+		P_CASEBOOL(813, animations);
 		case 805:
 			// --animation-stiffness
 			opt->animation_stiffness = atof(optarg);
