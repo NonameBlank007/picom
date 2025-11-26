@@ -798,8 +798,8 @@ void win_process_update_flags(session_t *ps, struct managed_win *w) {
 		win_update_is_fullscreen(ps, w);
 
 		if (win_check_flags_all(w, WIN_FLAGS_SIZE_STALE)) {
-			win_on_win_size_change(w, ps->o.shadow_offset_x,
-			                       ps->o.shadow_offset_y, ps->o.shadow_radius);
+			win_on_win_size_change(ps, w, ps->o.shadow_offset_x,
+							   ps->o.shadow_offset_y, ps->o.shadow_radius);
 			win_update_bounding_shape(&ps->c, w, ps->shape_exists,
 			                          ps->o.detect_rounded_corners);
 			damaged = true;
@@ -1561,8 +1561,8 @@ void win_on_factor_change(session_t *ps, struct managed_win *w) {
 /**
  * Update cache data in struct _win that depends on window size.
  */
-void win_on_win_size_change(struct managed_win *w, int shadow_offset_x,
-                            int shadow_offset_y, int shadow_radius) {
+void win_on_win_size_change(session_t *ps, struct managed_win *w, int shadow_offset_x,
+							int shadow_offset_y, int shadow_radius) {
 	log_trace("Window %#010x (%s) size changed, was %dx%d, now %dx%d", w->base.id,
 	          w->name, w->widthb, w->heightb, w->g.width + w->g.border_width * 2,
 	          w->g.height + w->g.border_width * 2);

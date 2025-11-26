@@ -510,8 +510,8 @@ void win_update_frame_extents(struct x_connection *c, struct atom *atoms,
 bool win_update_class(struct x_connection *c, struct atom *atoms, struct managed_win *w);
 int win_update_role(struct x_connection *c, struct atom *atoms, struct managed_win *w);
 int win_update_name(struct x_connection *c, struct atom *atoms, struct managed_win *w);
-void win_on_win_size_change(struct managed_win *w, int shadow_offset_x,
-                            int shadow_offset_y, int shadow_radius);
+void win_on_win_size_change(session_t *ps, struct managed_win *w, int shadow_offset_x,
+							int shadow_offset_y, int shadow_radius);
 void win_update_bounding_shape(struct x_connection *c, struct managed_win *w,
                                bool shape_exists, bool detect_rounded_corners);
 bool win_update_prop_fullscreen(struct x_connection *c, const struct atom *atoms,

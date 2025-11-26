@@ -48,7 +48,7 @@ setup_window(struct x_connection *c, struct atom *atoms, struct options *options
 	free(geometry_reply);
 
 	auto shape_info = xcb_get_extension_data(c->c, &xcb_shape_id);
-	win_on_win_size_change(w, options->shadow_offset_x, options->shadow_offset_y,
+	win_on_win_size_change(NULL, w, options->shadow_offset_x, options->shadow_offset_y,
 	                       options->shadow_radius);
 	win_update_bounding_shape(c, w, shape_info->present, options->detect_rounded_corners);
 	win_update_prop_fullscreen(c, atoms, w);
